@@ -9,7 +9,7 @@ export default function HomePage() {
   if (sessionToken) {
     redirect("/dashboard");
   } else {
-    redirect("/login");
+    redirect("/landing/index.html");
   }
 }
 

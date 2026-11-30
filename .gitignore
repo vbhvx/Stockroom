@@ -28,3 +28,7 @@ build
 *.tsbuildinfo
 next-env.d.ts
 
+.env*
+
+# taste-skill workspace
+.taste-skill/
