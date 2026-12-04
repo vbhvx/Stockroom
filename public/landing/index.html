@@ -120,6 +120,18 @@
   #faq.bg-band { --g-screen: 100svh; display: block; padding-top: var(--padt); padding-bottom: calc(var(--padb) + var(--bar)) !important; }
   .close__word { line-height: 1; overflow: visible; }
 </style>
+<style id="tone-60-30-10">
+/* 60-30-10: the ground (--bg) holds ~60%, ink, surface and the dark band ~30%, the accent ~10%:
+   one headline phrase, the buttons, links, one full accent band and the closing word. */
+.hl { color: var(--p-accent); }
+.footer--dark .hl, .ground-inverse .hl { color: color-mix(in oklab, var(--p-accent) 58%, #fff); background: none; }
+.link { color: var(--p-accent); }
+.ground-brand .link { color: var(--ink); }
+.footer--dark .close__word { color: color-mix(in oklab, var(--p-accent) 58%, #fff); }
+.ground-brand .btn--primary { box-shadow: none; }
+.close__word { font-size: clamp(44px, 7.2vw, 112px); line-height: 1; white-space: normal; overflow-wrap: anywhere; }
+.footer--dark .link, .ground-inverse .link { color: var(--ink); }
+</style>
 </head>
 <body>
 <!-- type: software
@@ -150,7 +162,7 @@
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-6">
           <p class="hero-notice"><b>9</b> staff roles · zero stock overselling</p>
-          <h1 id="hero-h">E-commerce operations and inventory control</h1>
+          <h1 id="hero-h">E-commerce operations and <span class="hl">inventory control</span></h1>
           <p class="hero__lead">Stockroom manages store inventory through an append-only transaction ledger. Row-locked reservations prevent checkout conflicts while decoupled state machines track fulfillment.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/login">Open console<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -248,7 +260,7 @@
     </div>
   </section>
 
-  <section class="section" id="statement" aria-labelledby="statement-h">
+  <section class="section ground-brand" id="statement" aria-labelledby="statement-h">
     <div class="wrap statement-box">
       <div class="statement-row">
         <h2 id="statement-h" class="mo-lt__type">Every item movement recorded as a financial ledger</h2>
@@ -416,8 +428,8 @@
           </ul>
         </div>
         <div class="span-4">
-          <p class="t-label">Contact</p>
-          <p class="footer__contact">Stockroom Operations, Commercial District<br>operations@stockroom.example</p>
+          <p class="t-label">Product</p>
+          <p class="footer__contact"><a class="link" href="/login">Open the app</a></p>
         </div>
       </div>
     </div>
@@ -432,7 +444,7 @@
   <a class="btn btn--secondary" href="/dashboard">View ledger</a>
 </nav>
 
-<script src="/assets/motion/motion.js"></script>
-<script src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/system.js"></script>
 </body>
 </html>
